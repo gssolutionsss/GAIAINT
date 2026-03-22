@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Green. — Lead Intelligence</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+/* ── TOKENS ─────────────────────────────────────────────────────── */
+:root {
+  --ink:      #1a1f1b;
+  --ink2:     #242b25;
+  --ink3:     #2e372f;
+  --cream:    #f0ede6;
+  --cream2:   #e8e4dc;
+  --green:    #3ecf6a;
+  --green2:   #2ab356;
+  --green-dim: rgba(62,207,106,0.12);
+  --green-line: rgba(62,207,106,0.22);
+  --text:     #d4d9d5;
+  --muted:    rgba(212,217,213,0.42);
+  --muted2:   rgba(212,217,213,0.22);
+  --danger:   #e05c6e;
+  --warn:     #d4a843;
+  --radius:   10px;
+  --serif:    'Playfair Display', Georgia, serif;
+  --sans:     'Outfit', sans-serif;
+  --ease:     cubic-bezier(.4,0,.2,1);
+  --ease-out: cubic-bezier(0,0,.2,1);
+}
+
+/* ── RESET ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--ink);
+  color:var(--text);
+  font-family:var(--sans);
+  font-size:14px;
+  font-weight:400;
+  line-height:1.6;
+  min-height:100vh;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+::placeholder{color:var(--muted2)}
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:var(--ink)}
+::-webkit-scrollbar-thumb{background:var(--ink3);border-radius:2px}
+
+/* ── BACKGROUND TEXTURE ── */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  background-size:200px 200px;
+  pointer-events:none;
+  z-index:0;
+  opacity:.6;
+}
+
+/* Subtle vignette */
+body::after{
+  content:'';
+  position:fixed;inset:0;
+  background:radial-gradient(ellipse at 50% 0%, rgba(62,207,106,0.04) 0%, transparent 65%);
+  pointer-events:none;
+  z-index:0;
+}
+
+/* ── LAYOUT ── */
+.wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:48px 32px 100px}
+
+/* ── HEADER ── */
+.header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-bottom:32px;
+  border-bottom:1px solid var(--muted2);
+  margin-bottom:40px;
+  animation:fadeDown .7s var(--ease) both;
+}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:translateY(0)}}
+
+.logo-mark{
+  display:flex;align-items:baseline;gap:2px;
+  font-family:var(--serif);
+  font-size:28px;
+  font-weight:700;
+  color:var(--cream);
+  letter-spacing:-.5px;
+  line-height:1;
+}
+.logo-dot{
+  display:inline-block;
+  width:7px;height:7px;
+  background:var(--green);
+  border-radius:50%;
+  margin-left:1px;
+  margin-bottom:3px;
+  box-shadow:0 0 10px rgba(62,207,106,.6);
+  animation:dotPulse 3s ease-in-out infinite;
+}
+@keyframes dotPulse{0%,100%{box-shadow:0 0 8px rgba(62,207,106,.5)}50%{box-shadow:0 0 18px rgba(62,207,106,.9)}}
+
+.logo-star{
+  width:16px;height:16px;
+  opacity:.55;
+  flex-shrink:0;
+}
+
+.header-right{
+  display:flex;flex-direction:column;align-items:flex-end;gap:4px;
+}
+.sys-label{
+  font-size:10px;font-weight:500;letter-spacing:3px;text-transform:uppercase;
+  color:var(--muted);
+}
+.sys-status{
+  display:flex;align-items:center;gap:7px;
+  font-size:11px;font-weight:500;letter-spacing:2px;text-transform:uppercase;
+  color:var(--green);
+}
+.pulse-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--green);
+  animation:dotPulse 2s ease-in-out infinite;
+}
+
+/* ── GAIA BAR ── */
+.gaia-bar{
+  display:flex;align-items:flex-start;gap:14px;
+  background:var(--ink2);
+  border:1px solid var(--muted2);
+  border-left:2px solid var(--green);
+  border-radius:var(--radius);
+  padding:16px 20px;
+  margin-bottom:32px;
+  animation:fadeUp .6s .1s var(--ease) both;
+  min-height:54px;
+}
+.gaia-icon{
+  width:32px;height:32px;flex-shrink:0;
+  background:var(--green-dim);
+  border:1px solid var(--green-line);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  margin-top:1px;
+}
+.gaia-icon svg{width:14px;height:14px;stroke:var(--green);stroke-width:2;fill:none}
+.gaia-text-wrap{flex:1}
+.gaia-name{font-size:10px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--green);margin-bottom:5px;opacity:.8}
+.gaia-msg-text{font-size:13px;font-weight:300;color:var(--text);line-height:1.55}
+.caret{display:inline-block;width:1.5px;height:13px;background:var(--green);margin-left:2px;vertical-align:middle;animation:caretBlink .85s ease-in-out infinite}
+@keyframes caretBlink{0%,100%{opacity:1}50%{opacity:0}}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── SECTION ── */
+.section{
+  background:var(--ink2);
+  border:1px solid var(--muted2);
+  border-radius:14px;
+  padding:28px;
+  margin-bottom:16px;
+  animation:fadeUp .5s var(--ease) both;
+  transition:border-color .2s var(--ease);
+}
+.section:hover{border-color:rgba(212,217,213,.3)}
+.section:nth-child(1){animation-delay:.05s}
+.section:nth-child(2){animation-delay:.1s}
+.section:nth-child(3){animation-delay:.15s}
+
+.sec-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:22px;
+}
+.sec-title{
+  display:flex;align-items:center;gap:10px;
+  font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;
+  color:var(--cream2);
+}
+.sec-title svg{width:14px;height:14px;stroke:var(--green);stroke-width:2;fill:none;flex-shrink:0}
+.sec-step{font-size:10px;font-weight:400;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+
+/* ── UPLOAD ── */
+.drop-zone{
+  border:1px dashed rgba(212,217,213,.18);
+  border-radius:var(--radius);
+  padding:52px 32px;
+  text-align:center;
+  cursor:pointer;
+  transition:all .25s var(--ease);
+  position:relative;overflow:hidden;
+}
+.drop-zone:hover{border-color:var(--green-line);background:var(--green-dim)}
+.drop-zone.drag{border-color:var(--green);background:rgba(62,207,106,.08)}
+.drop-zone.drag .drop-idle{opacity:0}
+.drop-zone.drag .drop-active{opacity:1}
+.drop-active{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:18px;font-weight:600;
+  color:var(--green);letter-spacing:1px;
+  opacity:0;transition:opacity .2s;pointer-events:none;
+}
+.drop-idle{transition:opacity .2s}
+.drop-icon{
+  width:48px;height:48px;
+  border:1px solid var(--muted2);
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 18px;
+  background:var(--ink3);
+  transition:all .25s var(--ease);
+}
+.drop-zone:hover .drop-icon{border-color:var(--green-line);background:var(--green-dim)}
+.drop-icon svg{width:20px;height:20px;stroke:var(--muted);stroke-width:1.5;fill:none;transition:stroke .25s}
+.drop-zone:hover .drop-icon svg{stroke:var(--green)}
+.drop-title{font-family:var(--serif);font-size:18px;font-weight:600;color:var(--cream);margin-bottom:6px}
+.drop-sub{font-size:12px;font-weight:300;color:var(--muted);margin-bottom:22px}
+.drop-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:10px 24px;
+  background:transparent;
+  border:1px solid rgba(212,217,213,.2);
+  border-radius:6px;
+  font-family:var(--sans);font-size:11px;font-weight:600;
+  letter-spacing:2px;text-transform:uppercase;
+  color:var(--cream2);cursor:pointer;
+  transition:all .2s var(--ease);
+}
+.drop-btn:hover{border-color:var(--green);color:var(--green);background:var(--green-dim)}
+.drop-btn svg{width:13px;height:13px;stroke:currentColor;stroke-width:2;fill:none}
+#fileInput{display:none}
+
+/* ── MAPPER ── */
+.mapper-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.map-row{display:flex;flex-direction:column;gap:6px}
+.map-label{
+  font-size:10px;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--muted);
+}
+.map-label .req{color:var(--green)}
+select{
+  width:100%;
+  background:var(--ink);
+  border:1px solid rgba(212,217,213,.14);
+  border-radius:6px;
+  color:var(--text);
+  font-family:var(--sans);font-size:12px;font-weight:400;
+  padding:9px 12px;outline:none;
+  appearance:none;-webkit-appearance:none;
+  cursor:pointer;
+  transition:all .18s var(--ease);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='rgba(212,217,213,0.3)' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;
+  padding-right:32px;
+}
+select:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(62,207,106,.1)}
+select option{background:var(--ink2)}
+
+/* ── FILTERS ── */
+.filters-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;margin-bottom:24px}
+.filter-row{display:flex;flex-direction:column;gap:8px}
+.filter-label{
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:10px;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);
+}
+.filter-value{
+  font-size:13px;font-weight:600;color:var(--cream);font-family:var(--serif);
+  transition:color .15s;
+}
+.filter-value.changed{color:var(--green)}
+.track-wrap{position:relative;height:20px;display:flex;align-items:center}
+input[type="range"]{
+  width:100%;height:2px;-webkit-appearance:none;appearance:none;
+  background:rgba(212,217,213,.1);border-radius:1px;
+  outline:none;cursor:pointer;border:none;padding:0;
+}
+input[type="range"]::-webkit-slider-runnable-track{
+  background:linear-gradient(to right, var(--green) 0%, var(--green) var(--v,0%), rgba(212,217,213,.12) var(--v,0%));
+  height:2px;border-radius:1px;
+}
+input[type="range"]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:14px;height:14px;
+  border-radius:50%;background:var(--cream);
+  border:2px solid var(--green);cursor:pointer;
+  box-shadow:0 0 0 0 rgba(62,207,106,.3);
+  transition:box-shadow .2s,transform .15s;
+  margin-top:-6px;
+}
+input[type="range"]::-webkit-slider-thumb:hover{transform:scale(1.2);box-shadow:0 0 0 6px rgba(62,207,106,.15)}
+input[type="range"]:active::-webkit-slider-thumb{box-shadow:0 0 0 8px rgba(62,207,106,.2)}
+
+input[type="text"]{
+  width:100%;
+  background:var(--ink);
+  border:1px solid rgba(212,217,213,.14);
+  border-radius:6px;
+  color:var(--text);
+  font-family:var(--sans);font-size:12px;
+  padding:9px 12px;outline:none;
+  transition:all .18s var(--ease);
+}
+input[type="text"]:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(62,207,106,.1)}
+
+/* ── PRESETS ── */
+.presets-strip{
+  display:flex;flex-wrap:wrap;gap:8px;
+  padding-top:20px;
+  border-top:1px solid var(--muted2);
+}
+.preset-label{
+  width:100%;font-size:10px;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);
+  margin-bottom:2px;
+}
+.chip{
+  padding:6px 14px;
+  border:1px solid rgba(212,217,213,.14);
+  border-radius:20px;
+  font-size:10px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--muted);cursor:pointer;
+  transition:all .18s var(--ease);user-select:none;
+}
+.chip:hover{border-color:rgba(62,207,106,.4);color:var(--text)}
+.chip.on{border-color:var(--green);color:var(--green);background:var(--green-dim)}
+
+/* ── ACTION ROW ── */
+.action-row{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  margin-bottom:20px;
+}
+.btn{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:11px 22px;border-radius:6px;
+  font-family:var(--sans);font-size:11px;font-weight:600;
+  letter-spacing:2px;text-transform:uppercase;
+  cursor:pointer;border:none;
+  transition:all .2s var(--ease);
+  white-space:nowrap;
+}
+.btn svg{width:13px;height:13px;stroke:currentColor;stroke-width:2;fill:none;flex-shrink:0}
+.btn-primary{
+  background:var(--green);color:var(--ink);
+  box-shadow:0 2px 16px rgba(62,207,106,.25);
+}
+.btn-primary:hover{background:var(--green2);box-shadow:0 4px 24px rgba(62,207,106,.4);transform:translateY(-1px)}
+.btn-primary:active{transform:translateY(0)}
+.btn-outline{background:transparent;color:var(--text);border:1px solid rgba(212,217,213,.18)}
+.btn-outline:hover{border-color:rgba(212,217,213,.4);color:var(--cream)}
+.btn-ghost{background:transparent;color:var(--muted);border:1px solid transparent;padding:11px 16px}
+.btn-ghost:hover{color:var(--danger);border-color:rgba(224,92,110,.25)}
+.btn:disabled{opacity:.3;cursor:not-allowed;transform:none !important;box-shadow:none !important}
+.file-tag{margin-left:auto;font-size:10px;font-weight:500;letter-spacing:1px;color:var(--muted)}
+
+/* ── STATS ── */
+.stats-row{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:12px;
+  margin-bottom:20px;
+}
+.stat{
+  background:var(--ink2);
+  border:1px solid var(--muted2);
+  border-radius:var(--radius);
+  padding:20px 16px;
+  text-align:center;
+  transition:all .2s var(--ease);
+  position:relative;overflow:hidden;
+}
+.stat::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  border-radius:0 0 var(--radius) var(--radius);
+}
+.stat-total::after{background:rgba(212,217,213,.2)}
+.stat-pass::after{background:var(--green)}
+.stat-fail::after{background:var(--danger)}
+.stat-rate::after{background:var(--warn)}
+.stat:hover{transform:translateY(-2px);border-color:rgba(212,217,213,.28)}
+.stat-n{
+  font-family:var(--serif);font-size:34px;font-weight:700;line-height:1;
+  margin-bottom:6px;
+  transition:all .4s var(--ease);
+}
+.stat-total .stat-n{color:var(--cream)}
+.stat-pass  .stat-n{color:var(--green)}
+.stat-fail  .stat-n{color:var(--danger)}
+.stat-rate  .stat-n{color:var(--warn)}
+.stat-lbl{font-size:10px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+
+/* ── TABLE CONTROLS ── */
+.tbl-top{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  margin-bottom:12px;
+}
+.search-wrap{flex:1;min-width:180px;position:relative}
+.search-wrap input[type="text"]{padding-left:36px}
+.search-ico{
+  position:absolute;left:12px;top:50%;transform:translateY(-50%);
+  width:14px;height:14px;pointer-events:none;
+  stroke:var(--muted);stroke-width:2;fill:none;
+}
+.toggle-row{
+  display:flex;align-items:center;gap:7px;
+  font-size:10px;font-weight:500;letter-spacing:2px;text-transform:uppercase;
+  color:var(--muted);cursor:pointer;user-select:none;white-space:nowrap;
+}
+.toggle-row input{accent-color:var(--green);width:13px;height:13px}
+
+.dl-btn{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:10px 20px;
+  background:transparent;
+  border:1px solid rgba(62,207,106,.35);
+  border-radius:6px;
+  font-family:var(--sans);font-size:10px;font-weight:600;
+  letter-spacing:2px;text-transform:uppercase;
+  color:var(--green);cursor:pointer;
+  transition:all .2s var(--ease);
+  white-space:nowrap;
+}
+.dl-btn svg{width:13px;height:13px;stroke:currentColor;stroke-width:2;fill:none}
+.dl-btn:hover{background:var(--green-dim);border-color:var(--green);box-shadow:0 0 16px rgba(62,207,106,.18);transform:translateY(-1px)}
+
+/* ── TABLE ── */
+.tbl-outer{
+  border:1px solid var(--muted2);
+  border-radius:12px;overflow:hidden;overflow-x:auto;
+}
+table{width:100%;border-collapse:collapse;font-size:12px}
+thead tr{background:var(--ink2);border-bottom:1px solid var(--muted2)}
+th{
+  padding:12px 16px;text-align:left;
+  font-size:9px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--muted);white-space:nowrap;cursor:pointer;user-select:none;
+  transition:color .15s;
+  position:relative;
+}
+th::after{content:'';position:absolute;right:8px;top:50%;transform:translateY(-50%);opacity:.3;font-size:9px}
+th:hover{color:var(--cream)}
+th.sorted{color:var(--green)}
+th.sorted.asc::after{content:'↑';opacity:1;color:var(--green)}
+th.sorted.desc::after{content:'↓';opacity:1;color:var(--green)}
+tbody tr{
+  border-bottom:1px solid rgba(212,217,213,.04);
+  transition:background .12s;
+  animation:rowIn .25s var(--ease) both;
+}
+@keyframes rowIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+tbody tr:hover{background:rgba(255,255,255,.025)}
+tbody tr.dimmed{opacity:.2}
+td{
+  padding:11px 16px;
+  color:rgba(212,217,213,.7);
+  max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font-weight:400;
+}
+td.name-cell{color:var(--cream);font-weight:500;font-size:13px}
+td.phone-cell{font-family:monospace;font-size:11px;letter-spacing:.5px}
+td a{color:var(--text);text-decoration:none;transition:color .15s}
+td a:hover{color:var(--green)}
+td.rev-good{color:var(--green);font-weight:600}
+td.rev-bad{color:var(--danger);font-weight:600}
+td.rat-high{color:var(--green)}
+td.rat-mid{color:var(--warn)}
+td.rat-low{color:var(--danger)}
+
+.badge{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:3px 9px;border-radius:4px;
+  font-size:9px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;
+}
+.badge-pass{background:rgba(62,207,106,.1);color:var(--green);border:1px solid rgba(62,207,106,.25)}
+.badge-fail{background:rgba(224,92,110,.08);color:var(--danger);border:1px solid rgba(224,92,110,.2)}
+
+/* ── PLACEHOLDER ── */
+.placeholder-box{
+  text-align:center;padding:72px 24px;
+}
+.ph-icon{
+  width:52px;height:52px;border:1px solid var(--muted2);border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 20px;
+  background:var(--ink3);
+}
+.ph-icon svg{width:22px;height:22px;stroke:var(--muted);stroke-width:1.5;fill:none}
+.ph-title{font-family:var(--serif);font-size:20px;font-weight:600;color:var(--cream2);margin-bottom:8px}
+.ph-sub{font-size:12px;font-weight:300;color:var(--muted);line-height:1.7}
+
+/* ── TOAST ── */
+.toast{
+  position:fixed;bottom:32px;right:32px;
+  background:var(--ink2);border:1px solid var(--muted2);
+  border-left:2px solid var(--green);
+  border-radius:var(--radius);padding:14px 20px;
+  font-size:12px;font-weight:500;letter-spacing:.5px;color:var(--cream);
+  z-index:999;
+  transform:translateY(16px);opacity:0;
+  transition:all .3s var(--ease-out);
+  max-width:320px;pointer-events:none;
+  box-shadow:0 8px 32px rgba(0,0,0,.4);
+}
+.toast.up{transform:translateY(0);opacity:1}
+
+/* ── FOOTER ── */
+.footer{
+  margin-top:56px;padding-top:24px;
+  border-top:1px solid var(--muted2);
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:12px;
+}
+.footer-brand{display:flex;align-items:baseline;gap:2px;font-family:var(--serif);font-size:15px;color:var(--cream);opacity:.6}
+.footer-brand .fd{width:5px;height:5px;background:var(--green);border-radius:50%;margin-left:1px;margin-bottom:2px;display:inline-block}
+.footer-copy{font-size:10px;font-weight:400;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+
+/* ── UTILITIES ── */
+.hidden{display:none !important}
+
+/* ── DIVIDER ── */
+.div-row{height:1px;background:var(--muted2);margin:24px 0}
+
+/* ── KEY-VALUE IN FILTER SECTION ── */
+.kv-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+@media(max-width:640px){
+  .stats-row{grid-template-columns:repeat(2,1fr)}
+  .header{flex-direction:column;gap:16px}
+  .kv-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ══ HEADER ══════════════════════════════════════════════════════ -->
+<header class="header">
+  <div style="display:flex;align-items:center;gap:16px">
+    <div class="logo-mark">Green<span class="logo-dot"></span></div>
+    <div style="width:1px;height:28px;background:var(--muted2)"></div>
+    <div style="font-size:11px;font-weight:400;letter-spacing:1px;color:var(--muted)">Lead Intelligence</div>
+  </div>
+  <div class="header-right">
+    <div class="sys-label">Intelligence System</div>
+    <div class="sys-status">
+      <div class="pulse-dot"></div>
+      G.A.I.A. Online
+    </div>
+  </div>
+</header>
+
+<!-- ══ GAIA BAR ══════════════════════════════════════════════════════ -->
+<div class="gaia-bar">
+  <div class="gaia-icon">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1l2.1-2.1M17 7l2.1-2.1"/></svg>
+  </div>
+  <div class="gaia-text-wrap">
+    <div class="gaia-name">G.A.I.A.</div>
+    <div class="gaia-msg-text"><span id="gaiaText"></span><span class="caret"></span></div>
+  </div>
+</div>
+
+<!-- ══ UPLOAD ══════════════════════════════════════════════════════ -->
+<div class="section" id="secUpload">
+  <div class="sec-header">
+    <div class="sec-title">
+      <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      Data Ingestion
+    </div>
+    <div class="sec-step">Step 01</div>
+  </div>
+  <div class="drop-zone" id="dropZone">
+    <div class="drop-active">Release to load file</div>
+    <div class="drop-idle">
+      <div class="drop-icon">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+      </div>
+      <div class="drop-title">Drop your CSV here</div>
+      <div class="drop-sub">BoltScraper · Omkarcloud · gosom — any Google Maps export</div>
+      <label class="drop-btn" for="fileInput">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        Select File
+      </label>
+      <input type="file" id="fileInput" accept=".csv"/>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MAPPER ══════════════════════════════════════════════════════ -->
+<div class="section hidden" id="secMapper">
+  <div class="sec-header">
+    <div class="sec-title">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+      Column Mapping
+    </div>
+    <div class="sec-step">Step 02</div>
+  </div>
+  <div class="mapper-grid" id="mapperGrid"></div>
+</div>
+
+<!-- ══ FILTERS ══════════════════════════════════════════════════════ -->
+<div class="section hidden" id="secFilters">
+  <div class="sec-header">
+    <div class="sec-title">
+      <svg viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+      Targeting Parameters
+    </div>
+    <div class="sec-step">Step 03</div>
+  </div>
+
+  <div class="filters-grid">
+    <div class="filter-row">
+      <div class="filter-label">Max Reviews <span class="filter-value" id="vMaxRev">50</span></div>
+      <div class="track-wrap"><input type="range" id="maxReviews" min="0" max="1000" value="50" step="5"/></div>
+    </div>
+    <div class="filter-row">
+      <div class="filter-label">Min Reviews <span class="filter-value" id="vMinRev">0</span></div>
+      <div class="track-wrap"><input type="range" id="minReviews" min="0" max="500" value="0" step="5"/></div>
+    </div>
+    <div class="filter-row">
+      <div class="filter-label">Max Rating <span class="filter-value" id="vMaxRat">4.6</span></div>
+      <div class="track-wrap"><input type="range" id="maxRating" min="1" max="5" value="4.6" step="0.1"/></div>
+    </div>
+    <div class="filter-row">
+      <div class="filter-label">Min Rating <span class="filter-value" id="vMinRat">3.5</span></div>
+      <div class="track-wrap"><input type="range" id="minRating" min="1" max="5" value="3.5" step="0.1"/></div>
+    </div>
+  </div>
+
+  <div class="div-row"></div>
+
+  <div class="kv-grid">
+    <div class="filter-row">
+      <div class="filter-label">Include Keyword <span class="filter-value" id="vKw" style="font-family:var(--sans);font-size:11px"></span></div>
+      <input type="text" id="kwFilter" placeholder="dental · hvac · plumbing"/>
+    </div>
+    <div class="filter-row">
+      <div class="filter-label">Exclude Keywords</div>
+      <input type="text" id="excludeKw" placeholder="inc, llc, group, chain, franchise"/>
+    </div>
+  </div>
+
+  <div class="presets-strip">
+    <div class="preset-label">Quick presets</div>
+    <div class="chip" data-p="strict">Strict — 20–50 reviews, 3.5–4.6★</div>
+    <div class="chip" data-p="medium">Medium — 20–150 reviews, 3.5–4.7★</div>
+    <div class="chip" data-p="wide">Wide — 5–200 reviews, 3.0–4.8★</div>
+    <div class="chip" data-p="zero">Low Reviews — 0–30 reviews</div>
+  </div>
+</div>
+
+<!-- ══ ACTIONS ══════════════════════════════════════════════════════ -->
+<div class="action-row hidden" id="actionRow">
+  <button class="btn btn-primary" id="btnApply">
+    <svg viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+    Apply Filters
+  </button>
+  <button class="btn btn-outline" id="btnReset">
+    <svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.5"/></svg>
+    Reset
+  </button>
+  <button class="btn btn-ghost" id="btnClear">
+    <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+    Clear
+  </button>
+  <div class="file-tag" id="fileTag"></div>
+</div>
+
+<!-- ══ STATS ══════════════════════════════════════════════════════ -->
+<div class="stats-row hidden" id="statsRow">
+  <div class="stat stat-total"><div class="stat-n" id="sTotal">0</div><div class="stat-lbl">Total Records</div></div>
+  <div class="stat stat-pass"> <div class="stat-n" id="sPass">0</div> <div class="stat-lbl">Acquired</div></div>
+  <div class="stat stat-fail"> <div class="stat-n" id="sFail">0</div> <div class="stat-lbl">Eliminated</div></div>
+  <div class="stat stat-rate"> <div class="stat-n" id="sRate">—</div>  <div class="stat-lbl">Hit Rate</div></div>
+</div>
+
+<!-- ══ TABLE ══════════════════════════════════════════════════════ -->
+<div id="tblZone">
+  <div class="section" id="placeholder">
+    <div class="placeholder-box">
+      <div class="ph-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></div>
+      <div class="ph-title">Awaiting your data, boss.</div>
+      <div class="ph-sub">Drop a CSV export from any Google Maps scraper<br/>and G.A.I.A. will handle the rest.</div>
+    </div>
+  </div>
+
+  <div class="hidden" id="tblWrap">
+    <div class="tbl-top">
+      <div class="search-wrap">
+        <svg class="search-ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="searchInput" placeholder="Search leads..."/>
+      </div>
+      <label class="toggle-row">
+        <input type="checkbox" id="showAll"/> Show eliminated
+      </label>
+      <button class="dl-btn" id="dlBtn">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Export Clean List
+      </button>
+    </div>
+    <div class="tbl-outer">
+      <table>
+        <thead id="tHead"></thead>
+        <tbody id="tBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══ FOOTER ══════════════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="footer-brand">Green<span class="fd"></span></div>
+  <div class="footer-copy">G.A.I.A. Lead Intelligence · All Systems Operational</div>
+  <svg class="logo-star" viewBox="0 0 24 24" style="width:16px;height:16px;fill:rgba(212,217,213,.25)"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"/></svg>
+</footer>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+/* ── STATE ──────────────────────────────────────────────────────── */
+let allRows=[], headers=[], filtered=[];
+let sortCol=null, sortAsc=true;
+const MAP = {name:'',reviews:'',rating:'',phone:'',website:''};
+
+/* ONLY these fields will be shown in the table — everything else ignored */
+const DISPLAY_KEYS = ['name','reviews','rating','phone','website'];
+const MAP_DEFS = [
+  {k:'name',    l:'Business Name'},
+  {k:'reviews', l:'Review Count', req:true},
+  {k:'rating',  l:'Rating',       req:true},
+  {k:'phone',   l:'Phone Number'},
+  {k:'website', l:'Website'},
+];
+
+/* ── GAIA TYPEWRITER ───────────────────────────────────────────── */
+const LINES = [
+  "Good morning, boss. Drop your CSV and I'll strip out the noise — longitude, latitude, all that junk. You'll get a clean list of names, phones, websites, and ratings. Nothing more.",
+  "Sure thing, boss. Upload your scraper file and I'll filter it down to exactly what you need. No fluff, no irrelevant columns.",
+  "Ready when you are, boss. Once you load that CSV, set your review and rating parameters and I'll acquire your targets instantly.",
+];
+let gi=0,ci=0,typing=true;
+const el=document.getElementById('gaiaText');
+function tick(){
+  const line=LINES[gi];
+  if(typing){el.textContent=line.slice(0,ci++);if(ci>line.length){typing=false;setTimeout(tick,2800);return}setTimeout(tick,26);}
+  else{typing=true;ci=0;gi=(gi+1)%LINES.length;setTimeout(tick,300);}
+}
+tick();
+function setGaia(msg){
+  typing=false;ci=0;el.textContent='';
+  const chars=msg.split('');let i=0;
+  const t=setInterval(()=>{el.textContent+=chars[i++];if(i>=chars.length)clearInterval(t);},20);
+}
+
+/* ── UPLOAD ─────────────────────────────────────────────────────── */
+const dz=document.getElementById('dropZone');
+const fi=document.getElementById('fileInput');
+dz.addEventListener('click',()=>fi.click());
+dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('drag');});
+dz.addEventListener('dragleave',()=>dz.classList.remove('drag'));
+dz.addEventListener('drop',e=>{
+  e.preventDefault();dz.classList.remove('drag');
+  const f=e.dataTransfer.files[0];
+  f&&f.name.endsWith('.csv')?load(f):toast('Please drop a .csv file, boss.');
+});
+fi.addEventListener('change',()=>fi.files[0]&&load(fi.files[0]));
+function load(f){const r=new FileReader();r.onload=e=>parse(e.target.result,f.name);r.readAsText(f);}
+
+/* ── CSV PARSE ──────────────────────────────────────────────────── */
+function parse(text,fname){
+  const lines=text.trim().split(/\r?\n/);
+  if(lines.length<2){toast('CSV looks empty, boss.');return;}
+  const delim=lines[0].split('\t').length>lines[0].split(',').length?'\t':',';
+  function spl(line){
+    const r=[];let cur='',q=false;
+    for(let i=0;i<line.length;i++){
+      const c=line[i];
+      if(c==='"')q=!q;
+      else if(c===delim&&!q){r.push(cur.trim());cur='';}
+      else cur+=c;
+    }
+    r.push(cur.trim());return r;
+  }
+  headers=spl(lines[0]).map(h=>h.replace(/^"|"$/g,'').trim());
+  allRows=lines.slice(1).filter(l=>l.trim()).map(line=>{
+    const v=spl(line);const row={};
+    headers.forEach((h,i)=>row[h]=(v[i]||'').replace(/^"|"$/g,'').trim());
+    return row;
+  });
+  document.getElementById('fileTag').textContent=`${fname} · ${allRows.length} records`;
+  setGaia(`Got it, boss. ${allRows.length} records loaded from "${fname}". I've auto-detected your columns — confirm the mapping below, then set your filters.`);
+  autoDetect();buildMapper();showUI();applyFilters();
+}
+
+/* ── AUTO DETECT ────────────────────────────────────────────────── */
+function autoDetect(){
+  const g=c=>headers.find(h=>c.some(x=>h.toLowerCase().replace(/[_\s]/g,'').includes(x.replace(/[_\s]/g,''))))||'';
+  MAP.reviews =g(['reviewcount','reviews','numreviews','reviewscount','ratingcount','ratingscount','totalreviews']);
+  MAP.rating  =g(['rating','avgrating','averagerating','starrating','score','stars']);
+  MAP.name    =g(['name','businessname','title','company','bizname','placename']);
+  MAP.phone   =g(['phone','phonenumber','tel','telephone','mobile','contact','number','cell']);
+  MAP.website =g(['website','web','url','site','homepage','siteurl']);
+}
+
+/* ── MAPPER ─────────────────────────────────────────────────────── */
+function buildMapper(){
+  const g=document.getElementById('mapperGrid');
+  g.innerHTML='';
+  MAP_DEFS.forEach(def=>{
+    const w=document.createElement('div');w.className='map-row';
+    const l=document.createElement('div');l.className='map-label';
+    l.innerHTML=def.l+(def.req?' <span class="req">*</span>':'');
+    const s=document.createElement('select');s.id='mp_'+def.k;
+    const ig=document.createElement('option');ig.value='';ig.textContent='— ignore —';s.appendChild(ig);
+    headers.forEach(h=>{
+      const o=document.createElement('option');o.value=h;o.textContent=h;
+      if(h===MAP[def.k])o.selected=true;
+      s.appendChild(o);
+    });
+    s.addEventListener('change',()=>{MAP[def.k]=s.value;applyFilters();});
+    w.appendChild(l);w.appendChild(s);g.appendChild(w);
+  });
+}
+function readMapper(){MAP_DEFS.forEach(d=>{const s=document.getElementById('mp_'+d.k);if(s)MAP[d.k]=s.value;});}
+
+/* ── SHOW UI ────────────────────────────────────────────────────── */
+function showUI(){
+  ['secMapper','secFilters','actionRow','statsRow','tblWrap'].forEach(id=>document.getElementById(id).classList.remove('hidden'));
+  document.getElementById('placeholder').classList.add('hidden');
+}
+
+/* ── SLIDERS ────────────────────────────────────────────────────── */
+function initSlider(id,valId,dec){
+  const el=document.getElementById(id),disp=document.getElementById(valId);
+  const upd=()=>{
+    const mn=+el.min,mx=+el.max,v=+el.value;
+    el.style.setProperty('--v',((v-mn)/(mx-mn)*100)+'%');
+    const txt=dec?(+v).toFixed(1):v;
+    disp.textContent=txt;
+    disp.classList.toggle('changed',true);
+  };
+  el.addEventListener('input',()=>{upd();applyFilters();});
+  upd();
+}
+initSlider('maxReviews','vMaxRev',false);
+initSlider('minReviews','vMinRev',false);
+initSlider('maxRating','vMaxRat',true);
+initSlider('minRating','vMinRat',true);
+document.getElementById('kwFilter').addEventListener('input',()=>{
+  document.getElementById('vKw').textContent=document.getElementById('kwFilter').value;
+  applyFilters();
+});
+document.getElementById('excludeKw').addEventListener('input',applyFilters);
+
+/* ── PRESETS ────────────────────────────────────────────────────── */
+const PRESETS={strict:{mn:20,mx:50,mr:3.5,xr:4.6},medium:{mn:20,mx:150,mr:3.5,xr:4.7},wide:{mn:5,mx:200,mr:3.0,xr:4.8},zero:{mn:0,mx:30,mr:1.0,xr:5.0}};
+document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{
+  document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));
+  c.classList.add('on');
+  const p=PRESETS[c.dataset.p];if(!p)return;
+  document.getElementById('minReviews').value=p.mn;
+  document.getElementById('maxReviews').value=p.mx;
+  document.getElementById('minRating').value=p.mr;
+  document.getElementById('maxRating').value=p.xr;
+  ['minReviews','maxReviews','minRating','maxRating'].forEach(id=>document.getElementById(id).dispatchEvent(new Event('input')));
+  const msgs={strict:"Strict mode, boss. We're hunting the easy closes — 20 to 50 reviews, 3.5 to 4.6 stars. These are your most vulnerable targets.",medium:"Medium range locked in. Good balance of volume and quality. Let's see your pipeline.",wide:"Wide net deployed, boss. Casting broad — you can tighten it down from here.",zero:"Zero-to-low review targets activated. These businesses are basically invisible online. Easiest pitch you'll ever make."};
+  setGaia(msgs[c.dataset.p]||'Preset loaded.');
+}));
+
+/* ── APPLY FILTERS ──────────────────────────────────────────────── */
+function applyFilters(){
+  readMapper();
+  const maxR=+document.getElementById('maxReviews').value;
+  const minR=+document.getElementById('minReviews').value;
+  const maxRat=+document.getElementById('maxRating').value;
+  const minRat=+document.getElementById('minRating').value;
+  const kw=document.getElementById('kwFilter').value.trim().toLowerCase();
+  const exc=document.getElementById('excludeKw').value.split(',').map(s=>s.trim().toLowerCase()).filter(Boolean);
+  let pass=0,fail=0;
+  filtered=allRows.map(row=>{
+    let ok=true;const why=[];
+    if(MAP.reviews){const n=parseFloat(row[MAP.reviews]);if(!isNaN(n)){if(n>maxR){ok=false;why.push(`${n} reviews > ${maxR}`);}if(n<minR){ok=false;why.push(`${n} reviews < ${minR}`);}}}
+    if(MAP.rating){const n=parseFloat(row[MAP.rating]);if(!isNaN(n)){if(n>maxRat){ok=false;why.push(`${n}★ > ${maxRat}`);}if(n<minRat){ok=false;why.push(`${n}★ < ${minRat}`);}}}
+    if(kw&&MAP.name){const nm=(row[MAP.name]||'').toLowerCase();if(!nm.includes(kw)){ok=false;why.push(`name missing "${kw}"`);}}
+    if(exc.length&&MAP.name){const nm=(row[MAP.name]||'').toLowerCase();const h=exc.find(e=>nm.includes(e));if(h){ok=false;why.push(`excluded: "${h}"`);}}
+    ok?pass++:fail++;
+    return{row,ok,why};
+  });
+  animateStat('sTotal',allRows.length);
+  animateStat('sPass',pass);
+  animateStat('sFail',fail);
+  document.getElementById('sRate').textContent=allRows.length?Math.round(pass/allRows.length*100)+'%':'—';
+  renderTable();
+}
+
+function animateStat(id,val){
+  const el=document.getElementById(id);
+  const cur=parseInt(el.textContent)||0;
+  const diff=val-cur;const steps=20;let i=0;
+  const t=setInterval(()=>{
+    el.textContent=Math.round(cur+diff*(i/steps));
+    if(++i>steps){el.textContent=val;clearInterval(t);}
+  },16);
+}
+
+/* ── RENDER TABLE ───────────────────────────────────────────────── */
+function renderTable(){
+  const showAll=document.getElementById('showAll').checked;
+  const search=document.getElementById('searchInput').value.toLowerCase();
+
+  /* Build display columns: status + 5 key fields only */
+  const cols=[
+    {key:'__status',label:'Status'},
+    {key:MAP.name,   label:'Business Name'},
+    {key:MAP.reviews,label:'Reviews'},
+    {key:MAP.rating, label:'Rating'},
+    {key:MAP.phone,  label:'Phone'},
+    {key:MAP.website,label:'Website'},
+  ].filter(c=>c.key);
+
+  /* Header */
+  const tHead=document.getElementById('tHead');
+  tHead.innerHTML='';
+  const htr=document.createElement('tr');
+  cols.forEach(col=>{
+    const th=document.createElement('th');
+    th.textContent=col.label;
+    if(col.key!=='__status'){
+      const isSorted=sortCol===col.key;
+      if(isSorted){th.classList.add('sorted');th.classList.add(sortAsc?'asc':'desc');}
+      th.addEventListener('click',()=>{
+        sortCol===col.key?sortAsc=!sortAsc:(sortCol=col.key,sortAsc=true);
+        renderTable();
+      });
+    }
+    htr.appendChild(th);
+  });
+  tHead.appendChild(htr);
+
+  /* Sort */
+  let rows=[...filtered];
+  if(sortCol){
+    rows.sort((a,b)=>{
+      let va=a.row[sortCol]||'',vb=b.row[sortCol]||'';
+      const na=parseFloat(va),nb=parseFloat(vb);
+      if(!isNaN(na)&&!isNaN(nb))return sortAsc?na-nb:nb-na;
+      return sortAsc?va.localeCompare(vb):vb.localeCompare(va);
+    });
+  }
+
+  const vis=rows.filter(({row,ok})=>{
+    if(!showAll&&!ok)return false;
+    if(search)return Object.values(row).some(v=>v.toLowerCase().includes(search));
+    return true;
+  });
+
+  const tBody=document.getElementById('tBody');
+  tBody.innerHTML='';
+
+  if(!vis.length){
+    const tr=document.createElement('tr');
+    const td=document.createElement('td');
+    td.colSpan=cols.length;
+    td.style.cssText='text-align:center;padding:40px;color:var(--muted);font-size:12px;letter-spacing:1px;';
+    td.textContent='No targets found in range, boss.';
+    tr.appendChild(td);tBody.appendChild(tr);
+  } else {
+    vis.forEach(({row,ok,why},ri)=>{
+      const tr=document.createElement('tr');
+      tr.style.animationDelay=(ri*0.02)+'s';
+      if(!ok)tr.classList.add('dimmed');
+
+      cols.forEach(col=>{
+        const td=document.createElement('td');
+        if(col.key==='__status'){
+          td.innerHTML=ok
+            ?'<span class="badge badge-pass">Acquired</span>'
+            :`<span class="badge badge-fail" title="${why.join(' · ')}">Filtered</span>`;
+        } else if(col.key===MAP.name){
+          td.className='name-cell';
+          td.textContent=row[col.key]||'—';
+          td.title=row[col.key]||'';
+        } else if(col.key===MAP.reviews){
+          const n=parseFloat(row[col.key]);
+          const maxR=+document.getElementById('maxReviews').value;
+          const minR=+document.getElementById('minReviews').value;
+          td.className=!isNaN(n)?(n<=maxR&&n>=minR?'rev-good':'rev-bad'):'';
+          td.textContent=row[col.key]||'—';
+        } else if(col.key===MAP.rating){
+          const n=parseFloat(row[col.key]);
+          td.className=!isNaN(n)?(n>=4.0?'rat-high':n>=3.0?'rat-mid':'rat-low'):'';
+          td.textContent=row[col.key]?row[col.key]+' ★':'—';
+        } else if(col.key===MAP.phone){
+          td.className='phone-cell';
+          td.textContent=row[col.key]||'—';
+        } else if(col.key===MAP.website){
+          const v=row[col.key]||'';
+          if(v){td.innerHTML=`<a href="${v.startsWith('http')?v:'https://'+v}" target="_blank">${v}</a>`;}
+          else td.textContent='—';
+        } else {
+          td.textContent=row[col.key]||'—';
+        }
+        tr.appendChild(td);
+      });
+      tBody.appendChild(tr);
+    });
+  }
+}
+
+/* ── BUTTONS ────────────────────────────────────────────────────── */
+document.getElementById('btnApply').addEventListener('click',()=>{
+  applyFilters();
+  const n=filtered.filter(r=>r.ok).length;
+  setGaia(`Done, boss. ${n} targets acquired from ${allRows.length} records. That's your clean list — export it whenever you're ready.`);
+  showToast(`${n} targets acquired.`);
+});
+document.getElementById('btnReset').addEventListener('click',()=>{
+  ['maxReviews','minReviews','maxRating','minRating'].forEach((id,i)=>{
+    document.getElementById(id).value=[200,0,5.0,1.0][i];
+    document.getElementById(id).dispatchEvent(new Event('input'));
+  });
+  document.getElementById('kwFilter').value='';
+  document.getElementById('excludeKw').value='';
+  document.getElementById('vKw').textContent='';
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+  applyFilters();
+  setGaia("Filters reset, boss. All parameters are wide open. Set new targets whenever you're ready.");
+  showToast('Filters reset.');
+});
+document.getElementById('btnClear').addEventListener('click',()=>{
+  allRows=[];headers=[];filtered=[];
+  fi.value='';
+  document.getElementById('fileTag').textContent='';
+  ['secMapper','secFilters','actionRow','statsRow','tblWrap'].forEach(id=>document.getElementById(id).classList.add('hidden'));
+  document.getElementById('placeholder').classList.remove('hidden');
+  setGaia("Data cleared, boss. System is clean. Drop a new CSV whenever you're ready to run another operation.");
+  showToast('Data cleared.');
+});
+document.getElementById('dlBtn').addEventListener('click',()=>{
+  const passing=filtered.filter(r=>r.ok).map(r=>r.row);
+  if(!passing.length){showToast('Nothing to export yet, boss.');return;}
+  /* Export only the 5 key columns */
+  const expCols=[MAP.name,MAP.reviews,MAP.rating,MAP.phone,MAP.website].filter(Boolean);
+  const expHeaders=['Business Name','Reviews','Rating','Phone','Website'].slice(0,expCols.length);
+  const esc=v=>'"'+String(v||'').replace(/"/g,'""')+'"';
+  const csv=[expHeaders.map(esc).join(','),...passing.map(row=>expCols.map(h=>esc(row[h])).join(','))].join('\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+  a.download=`Green_Targets_${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+  setGaia(`Exported, boss. ${passing.length} clean targets — name, phone, website, and ratings only. No junk. Go close some deals.`);
+  showToast(`${passing.length} leads exported.`);
+});
+
+document.getElementById('searchInput').addEventListener('input',renderTable);
+document.getElementById('showAll').addEventListener('change',renderTable);
+
+/* ── TOAST ──────────────────────────────────────────────────────── */
+let tt;
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('up');
+  clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('up'),3000);
+}
+</script>
+</body>
+</html>
